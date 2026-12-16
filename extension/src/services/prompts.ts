@@ -31,7 +31,8 @@ export function buildLookupMessages(
     'Return ONLY a JSON object. Do not add commentary.',
     'If the source is clearly NOT German, return {"error":"NOT_GERMAN"}.',
     `Translate the source faithfully and compactly into EACH of these target languages: ${langList}.`,
-    'Put them under "translations": {"<Language>": "<translation>", ...}. Keep each translation concise and natural.',
+    'Put them under "translations": {"<Language>": "<translation>", ...} using EXACTLY the language names given as keys. Keep each translation concise and natural.',
+    'If a target is "Chinese (Traditional)" use Traditional characters (Taiwan usage); "Chinese (Simplified)" uses Simplified characters.',
   ]
 
   if (mode === 'word') {

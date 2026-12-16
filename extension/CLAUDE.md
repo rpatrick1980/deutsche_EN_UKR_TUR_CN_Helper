@@ -10,8 +10,8 @@
 
 A **Manifest V3 Chrome extension** (desktop Chrome) for adult German learners.
 Select German text on any page → right-click → **Translate and Explain** → results appear
-in a **fixed right-side panel** injected into the page: translations (English / Ukrainian /
-Turkish), and for a single word (≤2 words, e.g. "der Hund") a German dictionary-style entry
+in a **fixed right-side panel** injected into the page: translations into up to 4 of 50 languages
+(default English / Ukrainian / Turkish), and for a single word (≤2 words, e.g. "der Hund") a German dictionary-style entry
 (Artikel, Plural, stark/schwach, Formen, notes, 3 example sentences). Every result card has a
 **follow-up chat** (answers always in German) and a **🔊 pronunciation** button (OpenAI TTS).
 Cache is local; there is no history UI.
@@ -163,7 +163,8 @@ apiKey: string
 model: string                       // default 'gpt-4o-mini' (see MODEL_OPTIONS in OptionsApp)
 level: 'A1' | 'A2' | 'B1' | 'B2'    // learner level, default 'B1' → LEVEL_GUIDE in prompts.ts shapes German complexity
 fontScale: number                   // panel text size %, default 100 → --grh-fs on .grh-root (all font-size use calc(Npx * var(--grh-fs)))
-enabledLanguages: Record<TargetLanguage, boolean>  // English/Ukrainian/Turkish
+targetLanguages: LanguageSlot[]      // up to MAX_TARGET_LANGUAGES (4) {name, enabled}; names from shared/languages.ts (50 languages)
+                                    // legacy enabledLanguages map is migrated in storage.normalizeTargetLanguages()
 darkMode: boolean
 pushContent: boolean
 panelMode: 'compact' | 'expanded'

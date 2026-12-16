@@ -127,3 +127,9 @@ Backlog: Proxy hardening (P0 for Web Store), copy buttons, learner level (A1–B
 - Cause: tts-1/tts-1-hd auto-detect language; short single words → English. They ignore `instructions`.
 - Fix: TTS now uses gpt-4o-mini-tts, voice marin, with TTS_INSTRUCTIONS forcing Hochdeutsch reading. ttsModel setting + Settings select removed.
 - Not executable in pod (needs user key); user to verify. dist + zip rebuilt.
+
+## Iteration (2026-06) — 50 target languages, 4 slots
+- shared/languages.ts: 50 languages {name, native} (no German). Settings.targetLanguages: LanguageSlot[] {name, enabled}, max 4 (MAX_TARGET_LANGUAGES).
+- Options: slot rows = enable tickbox + dropdown (duplicates disabled) + remove; "+ Add language" capped at 4; count hint.
+- storage.normalizeTargetLanguages migrates legacy enabledLanguages map, drops unknown/dupes, trims to 4, falls back to defaults.
+- Prompt uses exact language names as JSON keys; Chinese Traditional/Simplified hint. Tests 40/40. Settings demo verified via screenshot.

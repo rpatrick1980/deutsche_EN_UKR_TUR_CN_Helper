@@ -2,7 +2,7 @@
 
 A desktop Chrome extension for adult German learners. Select German text on any
 webpage, right-click **Translate and Explain**, and get **compact translations**
-(English, Ukrainian, Turkish), a **dictionary-style German explanation** for single
+(up to 4 of 50 languages — default English, Ukrainian, Turkish), a **dictionary-style German explanation** for single
 words, a **follow-up chat** and **pronunciation playback** in a fixed right-side
 panel — without leaving the page.
 
@@ -13,6 +13,8 @@ Built with **React + TypeScript + Vite** (Manifest V3).
 ## Features
 
 - **One context menu action:** *Translate and Explain*.
+- **Target languages:** pick up to 4 from a list of 50 in Settings; each has a
+  tick box to pause/enable it quickly.
 - **Text source:** highlighted selection first; best-effort extraction from the
   right-clicked element as a fallback. Clear guidance when extraction fails.
 - **German-only:** local heuristic + AI double-check reject non-German input.

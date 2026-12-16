@@ -1,6 +1,7 @@
-import { Settings, ALL_LANGUAGES, TargetLanguage } from './types'
+import { Settings, LanguageSlot } from './types'
 
 export const MAX_WORDS = 700
+export const MAX_TARGET_LANGUAGES = 4
 
 /** Selections with at most this many words get a dictionary entry (e.g. "Hund", "der Hund"). */
 export const WORD_MODE_MAX_WORDS = 2
@@ -20,18 +21,17 @@ export const STORAGE_KEYS = {
   cache: 'grh_cache',
 } as const
 
-function allEnabled(): Record<TargetLanguage, boolean> {
-  return ALL_LANGUAGES.reduce((acc, l) => {
-    acc[l] = true
-    return acc
-  }, {} as Record<TargetLanguage, boolean>)
-}
+export const DEFAULT_TARGET_LANGUAGES: LanguageSlot[] = [
+  { name: 'English', enabled: true },
+  { name: 'Ukrainian', enabled: true },
+  { name: 'Turkish', enabled: true },
+]
 
 export const DEFAULT_SETTINGS: Settings = {
   apiKey: '',
   model: DEFAULT_MODEL,
   level: DEFAULT_LEVEL,
-  enabledLanguages: allEnabled(),
+  targetLanguages: DEFAULT_TARGET_LANGUAGES,
   darkMode: false,
   pushContent: false,
   panelMode: 'expanded',

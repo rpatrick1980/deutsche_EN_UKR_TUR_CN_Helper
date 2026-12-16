@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Settings, ALL_LANGUAGES, ALL_LEVELS, TargetLanguage } from '../shared/types'
+import { Settings, ALL_LEVELS, LanguageSlot } from '../shared/types'
+import { MAX_TARGET_LANGUAGES } from '../shared/constants'
+import { LANGUAGES } from '../shared/languages'
 import { getSettings, saveSettings, clearCache } from '../services/storage'
 
 const MODEL_OPTIONS = [
@@ -31,13 +33,14 @@ export function Options() {
     setSaved(false)
   }
 
-  const toggleLang = (lang: TargetLanguage) => {
-    update({
-      enabledLanguages: {
-        ...settings.enabledLanguages,
-        [lang]: !settings.enabledLanguages[lang],
-      },
-    })
+  const setSlots = (targetLanguages: LanguageSlot[]) => update({ targetLanguages })
+  const slots = settings.targetLanguages
+  const patchSlot = (i: number, patch: Partial<LanguageSlot>) =>
+    setSlots(slots.map((s, idx) => (idx === i ? { ...s, ...patch } : s)))
+  const removeSlot = (i: number) => setSlots(slots.filter((_, idx) => idx !== i))
+  const addSlot = () => {
+    const free = LANGUAGES.find((l) => !slots.some((s) => s.name === l.name))
+    if (free && slots.length < MAX_TARGET_LANGUAGES) setSlots([...slots, { name: free.name, enabled: true }])
   }
 
   const onSave = async () => {
@@ -122,18 +125,61 @@ export function Options() {
 
         <section className="opt-card">
           <h2>Target languages</h2>
-          <p className="opt-hint">German is translated into every enabled language.</p>
-          <div className="opt-langs">
-            {ALL_LANGUAGES.map((lang) => (
-              <label key={lang} className="opt-check" data-testid={`settings-lang-${lang}`}>
+          <p className="opt-hint">
+            Choose up to {MAX_TARGET_LANGUAGES} languages. Untick a language to pause it without removing it.
+          </p>
+          <div className="opt-slots" data-testid="settings-language-slots">
+            {slots.map((slot, i) => (
+              <div key={i} className={`opt-slot${slot.enabled ? '' : ' off'}`} data-testid={`settings-lang-slot-${i}`}>
                 <input
                   type="checkbox"
-                  checked={!!settings.enabledLanguages[lang]}
-                  onChange={() => toggleLang(lang)}
+                  className="opt-slot-check"
+                  title={slot.enabled ? 'Enabled — untick to pause' : 'Paused — tick to enable'}
+                  checked={slot.enabled}
+                  data-testid={`settings-lang-enabled-${i}`}
+                  onChange={(e) => patchSlot(i, { enabled: e.target.checked })}
                 />
-                <span>{lang}</span>
-              </label>
+                <select
+                  className="opt-input opt-slot-select"
+                  value={slot.name}
+                  data-testid={`settings-lang-select-${i}`}
+                  onChange={(e) => patchSlot(i, { name: e.target.value })}
+                >
+                  {LANGUAGES.map((l) => (
+                    <option
+                      key={l.name}
+                      value={l.name}
+                      disabled={l.name !== slot.name && slots.some((s) => s.name === l.name)}
+                    >
+                      {l.name} — {l.native}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="opt-slot-remove"
+                  title="Remove language"
+                  data-testid={`settings-lang-remove-${i}`}
+                  onClick={() => removeSlot(i)}
+                >
+                  ✕
+                </button>
+              </div>
             ))}
+          </div>
+          <div className="opt-btnrow">
+            <button
+              type="button"
+              className="opt-btn ghost"
+              disabled={slots.length >= MAX_TARGET_LANGUAGES}
+              data-testid="settings-lang-add"
+              onClick={addSlot}
+            >
+              + Add language
+            </button>
+            <span className="opt-hint" data-testid="settings-lang-count">
+              {slots.filter((s) => s.enabled).length} of {slots.length} enabled · {slots.length}/{MAX_TARGET_LANGUAGES} slots
+            </span>
           </div>
         </section>
 

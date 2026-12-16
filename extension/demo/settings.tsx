@@ -9,7 +9,11 @@ const mem: Record<string, any> = {
     apiKey: 'sk-proj-demo-xxxxxxxxxxxxxxxxxxxxxxxx',
     model: 'gpt-4o-mini',
     level: 'B1',
-    enabledLanguages: { English: true, Ukrainian: true, Turkish: true },
+    targetLanguages: [
+      { name: 'English', enabled: true },
+      { name: 'Ukrainian', enabled: true },
+      { name: 'Turkish', enabled: false },
+    ],
     darkMode: false,
     pushContent: false,
     panelMode: 'expanded',

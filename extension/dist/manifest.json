@@ -24,7 +24,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/content-main.tsx-loader-eBG_4t_g.js"
+        "assets/content-main.tsx-loader-ByyHqhsN.js"
       ],
       "matches": [
         "<all_urls>"
@@ -49,9 +49,9 @@
       ],
       "resources": [
         "assets/client-gxHn_UGl.js",
-        "assets/storage-BDhfUBXG.js",
-        "assets/prompts-Bvl-U1zi.js",
-        "assets/content-main.tsx-BSnjg3IH.js"
+        "assets/storage-VYkjFHjg.js",
+        "assets/prompts-CKefczFh.js",
+        "assets/content-main.tsx-D8AEr6QH.js"
       ],
       "use_dynamic_url": false
     }

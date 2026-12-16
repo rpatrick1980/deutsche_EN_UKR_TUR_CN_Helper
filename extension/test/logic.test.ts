@@ -1,8 +1,11 @@
 import { detectGerman } from '../src/services/germanDetect'
 import { validateText } from '../src/services/textExtraction'
 import { buildLookupMessages, buildChatMessages, detectLookupMode } from '../src/services/prompts'
-import { ALL_LANGUAGES } from '../src/shared/types'
-import { DEFAULT_SETTINGS } from '../src/shared/constants'
+import { DEFAULT_SETTINGS, MAX_TARGET_LANGUAGES } from '../src/shared/constants'
+import { LANGUAGES } from '../src/shared/languages'
+import { normalizeTargetLanguages } from '../src/services/storage'
+
+const ALL_LANGUAGES = ['English', 'Ukrainian', 'Turkish']
 
 let pass = 0
 let fail = 0
@@ -26,8 +29,20 @@ check('empty rejected', !validateText('   ').ok)
 check('valid german passes', validateText('Viele Städte wurden an seinen Ufern gegründet.').ok)
 check('english fails german gate', !validateText('The quick brown fox jumps over the lazy dog today.').ok)
 
-// Languages: Chinese removed
-check('only English/Ukrainian/Turkish', ALL_LANGUAGES.join(',') === 'English,Ukrainian,Turkish')
+// Languages: 50-language catalogue, max 4 slots, defaults + legacy migration
+check('catalogue has 50 languages', LANGUAGES.length === 50)
+check('catalogue has no duplicates', new Set(LANGUAGES.map((l) => l.name)).size === 50)
+check('German is not a target language', !LANGUAGES.some((l) => l.name === 'German'))
+check('max 4 simultaneous languages', MAX_TARGET_LANGUAGES === 4)
+check('default slots = English/Ukrainian/Turkish enabled',
+  DEFAULT_SETTINGS.targetLanguages.map((s) => `${s.name}:${s.enabled}`).join(',') === 'English:true,Ukrainian:true,Turkish:true')
+const migrated = normalizeTargetLanguages({ English: true, Ukrainian: false, Turkish: true, Chinese: true })
+check('legacy map migrates (unknown "Chinese" dropped, enabled kept)',
+  migrated.map((s) => `${s.name}:${s.enabled}`).join(',') === 'English:true,Ukrainian:false,Turkish:true')
+const five = normalizeTargetLanguages(['English', 'French', 'Spanish', 'Italian', 'Polish'].map((name) => ({ name, enabled: true })))
+check('more than 4 slots are trimmed to 4', five.length === 4)
+check('duplicates removed', normalizeTargetLanguages([{ name: 'English', enabled: true }, { name: 'English', enabled: false }]).length === 1)
+check('empty/invalid falls back to defaults', normalizeTargetLanguages(undefined).length === 3)
 
 // Lookup mode detection
 check('single word → word mode', detectLookupMode('Hund') === 'word')
@@ -41,7 +56,8 @@ check('word prompt requests dictionary entry', /\bentry\b/.test(wmsg) && /\barti
 check('word prompt asks for weak/strong', /stark/.test(wmsg) && /schwach/.test(wmsg))
 check('word prompt asks for exactly 3 German examples', /EXACTLY 3/.test(wmsg) && /German only/.test(wmsg))
 check('word prompt explanation in German', /ENTIRELY in GERMAN/.test(wmsg))
-check('word prompt has no Chinese', !/Chinese/.test(wmsg))
+check('word prompt lists only chosen languages', /English, Ukrainian, Turkish/.test(wmsg) && !/Spanish/.test(wmsg))
+check('Traditional Chinese hint present', /Chinese \(Traditional\)/.test(wmsg))
 
 // Lookup prompt: text mode = translation only
 const tmsg = JSON.stringify(buildLookupMessages('Der Hund läuft schnell.', ALL_LANGUAGES, 'text'))

@@ -1,6 +1,11 @@
-export type TargetLanguage = 'English' | 'Ukrainian' | 'Turkish'
+/** English name of a language from shared/languages.ts (e.g. "Ukrainian"). */
+export type TargetLanguage = string
 
-export const ALL_LANGUAGES: TargetLanguage[] = ['English', 'Ukrainian', 'Turkish']
+/** One of up to MAX_TARGET_LANGUAGES slots configured in Settings. */
+export interface LanguageSlot {
+  name: TargetLanguage
+  enabled: boolean
+}
 
 export type LearnerLevel = 'A1' | 'A2' | 'B1' | 'B2'
 export const ALL_LEVELS: LearnerLevel[] = ['A1', 'A2', 'B1', 'B2']
@@ -12,7 +17,7 @@ export interface Settings {
   apiKey: string
   model: string
   level: LearnerLevel
-  enabledLanguages: Record<TargetLanguage, boolean>
+  targetLanguages: LanguageSlot[]
   darkMode: boolean
   pushContent: boolean
   panelMode: 'compact' | 'expanded'
@@ -20,7 +25,7 @@ export interface Settings {
   fontScale: number
 }
 
-export type Translations = Partial<Record<TargetLanguage, string>>
+export type Translations = Record<TargetLanguage, string>
 
 export interface DictionaryEntry {
   lemma: string

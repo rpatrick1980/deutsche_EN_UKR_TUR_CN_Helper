@@ -12,7 +12,6 @@ import {
   Settings,
   TargetLanguage,
   TtsResponseMessage,
-  ALL_LANGUAGES,
 } from '../shared/types'
 
 // Track the element under the last right-click (best-effort fallback source).
@@ -188,8 +187,7 @@ class PanelController {
   }
 
   private enabledLanguages(): TargetLanguage[] {
-    const en = this.settings?.enabledLanguages
-    return ALL_LANGUAGES.filter((l) => en?.[l])
+    return (this.settings?.targetLanguages ?? []).filter((s) => s.enabled).map((s) => s.name)
   }
 
   private addCard(card: Card) {
