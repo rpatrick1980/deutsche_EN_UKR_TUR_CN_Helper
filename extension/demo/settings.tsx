@@ -7,6 +7,8 @@ import '../src/options/options.css'
 const mem: Record<string, any> = {
   grh_settings: {
     apiKey: 'sk-proj-demo-xxxxxxxxxxxxxxxxxxxxxxxx',
+    provider: 'server',
+    serverUrl: 'https://example.invalid',
     model: 'gpt-4o-mini',
     level: 'B1',
     targetLanguages: [

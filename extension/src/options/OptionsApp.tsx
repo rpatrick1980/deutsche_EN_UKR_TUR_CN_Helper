@@ -3,6 +3,7 @@ import { Settings, ALL_LEVELS, LanguageSlot } from '../shared/types'
 import { MAX_TARGET_LANGUAGES } from '../shared/constants'
 import { LANGUAGES } from '../shared/languages'
 import { getSettings, saveSettings, clearCache } from '../services/storage'
+import { checkServer } from '../services/openai'
 
 const MODEL_OPTIONS = [
   { value: 'gpt-4o-mini', label: 'gpt-4o-mini — fast & low cost (default)' },
@@ -15,6 +16,17 @@ export function Options() {
   const [saved, setSaved] = useState(false)
   const [showKey, setShowKey] = useState(false)
   const [cleared, setCleared] = useState('')
+  const [serverStatus, setServerStatus] = useState<{ text: string; ok: boolean } | null>(null)
+  const [checking, setChecking] = useState(false)
+
+  const testServer = async (url: string) => {
+    setChecking(true)
+    const r = await checkServer(url)
+    setChecking(false)
+    if (!r.ok) setServerStatus({ ok: false, text: 'Server not reachable — check the URL.' })
+    else if (!r.configured) setServerStatus({ ok: false, text: 'Server reachable, but it has no OpenAI key yet.' })
+    else setServerStatus({ ok: true, text: 'Connected — server is ready.' })
+  }
 
   useEffect(() => {
     getSettings().then(setSettings)
@@ -63,28 +75,94 @@ export function Options() {
 
       <main className="opt-main">
         <section className="opt-card">
-          <h2>OpenAI API key</h2>
+          <h2>Connection</h2>
           <p className="opt-hint">
-            Your key is stored locally in Chrome storage and used to call OpenAI directly.
-            Get one at{' '}
-            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">
-              platform.openai.com/api-keys
-            </a>
-            .
+            By default the extension talks to the German Reading Helper server, which keeps the OpenAI key safe
+            (free, up to 100 requests per day). Advanced users can use their own OpenAI key instead.
           </p>
-          <div className="opt-keyrow">
-            <input
-              type={showKey ? 'text' : 'password'}
-              className="opt-input"
-              placeholder="sk-..."
-              value={settings.apiKey}
-              data-testid="settings-apikey-input"
-              onChange={(e) => update({ apiKey: e.target.value.trim() })}
-            />
-            <button className="opt-btn ghost" onClick={() => setShowKey((s) => !s)} data-testid="settings-toggle-key">
-              {showKey ? 'Hide' : 'Show'}
-            </button>
+          <div className="opt-radios" data-testid="settings-provider">
+            <label className={`opt-radio${settings.provider === 'server' ? ' active' : ''}`} data-testid="settings-provider-server">
+              <input
+                type="radio"
+                name="provider"
+                checked={settings.provider === 'server'}
+                onChange={() => update({ provider: 'server' })}
+              />
+              <span>
+                <b>German Reading Helper server</b>
+                <small>No key needed · 100 requests/day</small>
+              </span>
+            </label>
+            <label className={`opt-radio${settings.provider === 'own' ? ' active' : ''}`} data-testid="settings-provider-own">
+              <input
+                type="radio"
+                name="provider"
+                checked={settings.provider === 'own'}
+                onChange={() => update({ provider: 'own' })}
+              />
+              <span>
+                <b>My own OpenAI key</b>
+                <small>Unlimited · billed to your OpenAI account</small>
+              </span>
+            </label>
           </div>
+
+          {settings.provider === 'server' && (
+            <div className="opt-field" data-testid="settings-server-block">
+              <span>Server URL</span>
+              <div className="opt-keyrow">
+                <input
+                  type="url"
+                  className="opt-input"
+                  placeholder="https://your-app.emergent.host"
+                  value={settings.serverUrl}
+                  data-testid="settings-server-url"
+                  onChange={(e) => {
+                    setServerStatus(null)
+                    update({ serverUrl: e.target.value.trim() })
+                  }}
+                />
+                <button
+                  className="opt-btn ghost"
+                  disabled={checking}
+                  data-testid="settings-server-test"
+                  onClick={() => testServer(settings.serverUrl)}
+                >
+                  {checking ? 'Checking…' : 'Test connection'}
+                </button>
+              </div>
+              {serverStatus && (
+                <span className={`opt-status${serverStatus.ok ? ' ok' : ' bad'}`} data-testid="settings-server-status">
+                  {serverStatus.text}
+                </span>
+              )}
+            </div>
+          )}
+
+          {settings.provider === 'own' && (
+            <div data-testid="settings-ownkey-block">
+              <p className="opt-hint">
+                Your key is stored locally in Chrome storage and used to call OpenAI directly. Get one at{' '}
+                <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">
+                  platform.openai.com/api-keys
+                </a>
+                .
+              </p>
+              <div className="opt-keyrow">
+                <input
+                  type={showKey ? 'text' : 'password'}
+                  className="opt-input"
+                  placeholder="sk-..."
+                  value={settings.apiKey}
+                  data-testid="settings-apikey-input"
+                  onChange={(e) => update({ apiKey: e.target.value.trim() })}
+                />
+                <button className="opt-btn ghost" onClick={() => setShowKey((s) => !s)} data-testid="settings-toggle-key">
+                  {showKey ? 'Hide' : 'Show'}
+                </button>
+              </div>
+            </div>
+          )}
 
           <label className="opt-field">
             <span>Model</span>

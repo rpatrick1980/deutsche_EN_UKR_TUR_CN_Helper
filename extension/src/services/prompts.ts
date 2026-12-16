@@ -6,6 +6,8 @@ const LEVEL_GUIDE: Record<LearnerLevel, string> = {
   A2: 'Niveau A2 (Grundstufe): einfache Sätze; häufiger Alltagswortschatz; grammatische Begriffe kurz erklären.',
   B1: 'Niveau B1 (Mittelstufe): klare, alltagsnahe Sprache; gängige grammatische Fachbegriffe dürfen verwendet werden.',
   B2: 'Niveau B2 (gehobene Mittelstufe): natürliche, differenzierte Sprache; Fachbegriffe und Nuancen sind willkommen.',
+  C1: 'Niveau C1 (fortgeschritten): anspruchsvolle, idiomatische Sprache; Register, Stil und feine Bedeutungsunterschiede erläutern.',
+  C2: 'Niveau C2 (annähernd muttersprachlich): präzise Fachsprache; Etymologie, Konnotationen und seltene Verwendungen sind willkommen.',
 }
 
 export function levelGuide(level: LearnerLevel): string {

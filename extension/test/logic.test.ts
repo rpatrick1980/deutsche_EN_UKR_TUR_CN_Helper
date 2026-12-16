@@ -84,3 +84,7 @@ check('chat prompt defaults to B1', /Niveau B1/.test(buildChatMessages('Hallo', 
 
 console.log(`\n${pass} passed, ${fail} failed`)
 if (fail > 0) process.exit(1)
+
+// Levels C1/C2 + provider defaults
+check('C1 and C2 available', /Niveau C1/.test(buildChatMessages('x', undefined, undefined, [], 'C1')[0].content) && /Niveau C2/.test(buildChatMessages('x', undefined, undefined, [], 'C2')[0].content))
+check('default provider is server', DEFAULT_SETTINGS.provider === 'server')

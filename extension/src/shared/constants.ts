@@ -3,6 +3,11 @@ import { Settings, LanguageSlot } from './types'
 export const MAX_WORDS = 700
 export const MAX_TARGET_LANGUAGES = 4
 
+/** Injected at build time (vite.config.ts) from GRH_SERVER_URL or ../frontend/.env REACT_APP_BACKEND_URL. */
+declare const __GRH_SERVER_URL__: string
+export const DEFAULT_SERVER_URL: string =
+  typeof __GRH_SERVER_URL__ === 'string' ? __GRH_SERVER_URL__.replace(/\/+$/, '') : ''
+
 /** Selections with at most this many words get a dictionary entry (e.g. "Hund", "der Hund"). */
 export const WORD_MODE_MAX_WORDS = 2
 
@@ -28,6 +33,8 @@ export const DEFAULT_TARGET_LANGUAGES: LanguageSlot[] = [
 ]
 
 export const DEFAULT_SETTINGS: Settings = {
+  provider: 'server',
+  serverUrl: DEFAULT_SERVER_URL,
   apiKey: '',
   model: DEFAULT_MODEL,
   level: DEFAULT_LEVEL,

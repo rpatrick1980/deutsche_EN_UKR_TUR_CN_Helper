@@ -12,6 +12,10 @@ Built with **React + TypeScript + Vite** (Manifest V3).
 
 ## Features
 
+- **Secure by default:** the extension talks to the German Reading Helper server
+  (FastAPI proxy in `/backend`), which holds the OpenAI key — nothing secret ships in
+  the extension. Free use is capped at 100 requests/day per user. Advanced users can
+  switch to their own OpenAI key in Settings → Connection.
 - **One context menu action:** *Translate and Explain*.
 - **Target languages:** pick up to 4 from a list of 50 in Settings; each has a
   tick box to pause/enable it quickly.
@@ -41,6 +45,7 @@ Built with **React + TypeScript + Vite** (Manifest V3).
 | Permission | Why |
 |---|---|
 | `contextMenus` | Add the *Translate and Explain* right-click item. |
+| `host_permissions: https://*/*` | Reach the configurable proxy server (or OpenAI in own-key mode). |
 | `storage` | Save settings and cache locally. |
 | `activeTab` | Act on the tab you invoked the action on. |
 | `scripting` | Show a "please reload" notice on pages loaded before install. |

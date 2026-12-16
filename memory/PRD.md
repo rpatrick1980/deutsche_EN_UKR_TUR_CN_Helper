@@ -133,3 +133,14 @@ Backlog: Proxy hardening (P0 for Web Store), copy buttons, learner level (A1–B
 - Options: slot rows = enable tickbox + dropdown (duplicates disabled) + remove; "+ Add language" capped at 4; count hint.
 - storage.normalizeTargetLanguages migrates legacy enabledLanguages map, drops unknown/dupes, trims to 4, falls back to defaults.
 - Prompt uses exact language names as JSON keys; Chinese Traditional/Simplified hint. Tests 40/40. Settings demo verified via screenshot.
+
+## Iteration (2026-06) — Secure proxy + C1/C2
+User choices: server uses the owner's OWN OpenAI key (OPENAI_API_KEY backend secret — card was SKIPPED, still unset);
+open to anyone who installs; 100 requests/day per IP; "own key" mode kept as an option; levels C1 & C2 added.
+- Backend: /app/backend/grh_proxy.py (router /api/grh: health, lookup, chat, tts), /app/backend/prompts.py (mirror of
+  prompts.ts). httpx async, 60s timeout, error contract {detail:{code}}; Mongo grh_usage per-IP daily counter.
+  tests/test_grh_proxy.py (fake upstream) 16/16 pass. Live calls return 503 SERVER_NOT_CONFIGURED until key is added.
+- Extension: Settings.provider 'server'|'own' (default server), serverUrl (baked from frontend/.env at build via
+  __GRH_SERVER_URL__; override GRH_SERVER_URL), Options → Connection section with Test connection; openai.ts branches
+  per provider; host_permissions https://*/*; ERROR_COPY for new codes. @types/node added for vite.config.ts.
+- NOTE: for real users the backend must be DEPLOYED and the extension rebuilt with GRH_SERVER_URL=<deployed URL>.

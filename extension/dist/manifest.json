@@ -24,7 +24,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/content-main.tsx-loader-ByyHqhsN.js"
+        "assets/content-main.tsx-loader-BS-KaCyJ.js"
       ],
       "matches": [
         "<all_urls>"
@@ -40,7 +40,7 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://api.openai.com/*"
+    "https://*/*"
   ],
   "web_accessible_resources": [
     {
@@ -49,9 +49,8 @@
       ],
       "resources": [
         "assets/client-gxHn_UGl.js",
-        "assets/storage-VYkjFHjg.js",
-        "assets/prompts-CKefczFh.js",
-        "assets/content-main.tsx-D8AEr6QH.js"
+        "assets/storage-Dzj9TR6e.js",
+        "assets/content-main.tsx-Cg59nkTS.js"
       ],
       "use_dynamic_url": false
     }

@@ -26,11 +26,16 @@ document.addEventListener(
 
 export const ERROR_COPY: Record<string, string> = {
   NO_API_KEY:
-    'No OpenAI API key set. Open Settings (gear icon) and paste your key to start.',
+    'No OpenAI API key set. Open Settings (gear icon) and paste your key, or switch to the German Reading Helper server.',
   INVALID_API_KEY: 'Your OpenAI API key was rejected. Please check it in Settings.',
+  OPENAI_AUTH_ERROR: 'The server\'s OpenAI key was rejected. Please contact the extension owner.',
+  SERVER_NOT_CONFIGURED: 'The German Reading Helper server has no OpenAI key yet. Try again later or use your own key in Settings.',
+  SERVER_UNREACHABLE: 'Could not reach the German Reading Helper server. Check the server URL in Settings.',
+  DAILY_LIMIT: 'You have reached today\'s free limit of 100 requests. Please come back tomorrow or use your own key in Settings.',
   RATE_LIMIT: 'OpenAI is rate-limiting or out of quota right now. Please wait a moment and try again.',
   TIMEOUT: 'The request timed out. Please check your connection and try again.',
-  NETWORK: 'Network error reaching OpenAI. Please try again.',
+  NETWORK: 'Network error. Please try again.',
+  OPENAI_ERROR: 'OpenAI returned an error. Please try again.',
   BAD_RESPONSE: 'The AI returned an unexpected response. Please try again.',
   NOT_GERMAN: 'The AI could not read this as German. This tool only supports German source text.',
   NO_LANG: 'No target languages are enabled. Open Settings and enable at least one language.',
@@ -324,7 +329,7 @@ class PanelController {
 
     if (!text) {
       card.status = 'error'
-      card.reason = fallbackReason || ERROR_COPY.NO_API_KEY
+      card.reason = fallbackReason || 'No text found. Select some German text first.'
       this.render()
       return
     }

@@ -34,6 +34,7 @@ export default defineManifest({
   options_page: 'src/options/options.html',
   // Minimal permissions. Rationale documented in README.
   permissions: ['contextMenus', 'storage', 'activeTab', 'scripting'],
-  // Only the OpenAI endpoint is requested as a host permission (v1 direct API).
-  host_permissions: ['https://api.openai.com/*'],
+  // Server mode talks to the German Reading Helper proxy (configurable URL → any https host);
+  // "own key" mode talks to OpenAI directly.
+  host_permissions: ['https://*/*'],
 })

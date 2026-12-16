@@ -7,13 +7,18 @@ export interface LanguageSlot {
   enabled: boolean
 }
 
-export type LearnerLevel = 'A1' | 'A2' | 'B1' | 'B2'
-export const ALL_LEVELS: LearnerLevel[] = ['A1', 'A2', 'B1', 'B2']
+export type LearnerLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+export const ALL_LEVELS: LearnerLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+/** 'server' = German Reading Helper proxy (key stays on the server); 'own' = user's own OpenAI key. */
+export type Provider = 'server' | 'own'
 
 /** 'word' = single word / short lexical unit → dictionary entry; 'text' = sentence/paragraph → translations only. */
 export type LookupMode = 'word' | 'text'
 
 export interface Settings {
+  provider: Provider
+  serverUrl: string
   apiKey: string
   model: string
   level: LearnerLevel

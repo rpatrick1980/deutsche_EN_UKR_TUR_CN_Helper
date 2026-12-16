@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, FastAPI
+from grh_proxy import make_router
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.cors import CORSMiddleware
@@ -67,6 +68,7 @@ async def get_status_checks() -> list[StatusCheck]:
 
 # Include the router in the main app
 app.include_router(api_router)
+app.include_router(make_router(db))
 
 app.add_middleware(
     CORSMiddleware,

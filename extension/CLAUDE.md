@@ -111,6 +111,13 @@ content/content-main.tsx  (PanelController)
         │
         ▼
 background/service-worker.ts  onMessage(LOOKUP_REQUEST)
+  - settings.provider === 'server' (default): POST {serverUrl}/api/grh/lookup|chat|tts
+      * FastAPI proxy in /app/backend/grh_proxy.py (+ prompts.py mirror of prompts.ts); key = OPENAI_API_KEY
+        env on the server only; per-IP daily limit 100 (Mongo grh_usage); errors {detail:{code}}:
+        SERVER_NOT_CONFIGURED / OPENAI_AUTH_ERROR / RATE_LIMIT / DAILY_LIMIT / TIMEOUT / NETWORK / NOT_GERMAN
+      * default serverUrl baked at build: GRH_SERVER_URL env or ../frontend/.env REACT_APP_BACKEND_URL
+        (vite.config.ts define __GRH_SERVER_URL__); editable in Settings → Connection, with "Test connection" (/api/grh/health)
+  - settings.provider === 'own': direct OpenAI with the user's key (legacy path, kept as an option)
   - cache-first (getCache, 7-day TTL, key = lookup|mode|langs|text)
   - lookup()  (services/openai.ts)  → POST api.openai.com/v1/chat/completions
       * model + apiKey from settings; response_format: json_object
@@ -161,7 +168,9 @@ Content ↔ background talk via `chrome.runtime` messages typed in `shared/types
 ```ts
 apiKey: string
 model: string                       // default 'gpt-4o-mini' (see MODEL_OPTIONS in OptionsApp)
-level: 'A1' | 'A2' | 'B1' | 'B2'    // learner level, default 'B1' → LEVEL_GUIDE in prompts.ts shapes German complexity
+provider: 'server' | 'own'          // default 'server' (proxy); 'own' = user's OpenAI key
+serverUrl: string                   // proxy base URL
+level: 'A1'…'C2'                    // learner level, default 'B1' → LEVEL_GUIDE in prompts.ts shapes German complexity
 fontScale: number                   // panel text size %, default 100 → --grh-fs on .grh-root (all font-size use calc(Npx * var(--grh-fs)))
 targetLanguages: LanguageSlot[]      // up to MAX_TARGET_LANGUAGES (4) {name, enabled}; names from shared/languages.ts (50 languages)
                                     // legacy enabledLanguages map is migrated in storage.normalizeTargetLanguages()
