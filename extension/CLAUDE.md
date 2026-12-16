@@ -124,7 +124,8 @@ content-main renders result card (TranslationsView + DictionaryView + ChatBox)
 Follow-up chat:  content {CHAT_REQUEST, sourceText, translations, entry, messages[]}
                  → chat() → chat/completions (system prompt: German tutor, ALWAYS answers in German)
 Pronunciation:   content {TTS_REQUEST, text} → speak() → POST /v1/audio/speech
-                 (model settings.ttsModel 'tts-1'|'tts-1-hd', voice 'alloy', mp3)
+                 (model TTS_MODEL 'gpt-4o-mini-tts', voice 'marin', `instructions` = TTS_INSTRUCTIONS forcing
+                 German pronunciation — tts-1 models ignore instructions and misread single words as English)
                  → base64 → content plays `new Audio('data:audio/mpeg;base64,…')`; cached per card
 ```
 
@@ -160,7 +161,6 @@ Content ↔ background talk via `chrome.runtime` messages typed in `shared/types
 ```ts
 apiKey: string
 model: string                       // default 'gpt-4o-mini' (see MODEL_OPTIONS in OptionsApp)
-ttsModel: 'tts-1' | 'tts-1-hd'      // pronunciation quality (Settings → OpenAI section)
 level: 'A1' | 'A2' | 'B1' | 'B2'    // learner level, default 'B1' → LEVEL_GUIDE in prompts.ts shapes German complexity
 fontScale: number                   // panel text size %, default 100 → --grh-fs on .grh-root (all font-size use calc(Npx * var(--grh-fs)))
 enabledLanguages: Record<TargetLanguage, boolean>  // English/Ukrainian/Turkish

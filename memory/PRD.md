@@ -122,3 +122,8 @@ Backlog: Proxy hardening (P0 for Web Store), copy buttons, learner level (A1–B
 - User choice: native system font (-apple-system/Segoe UI stack), +1px everywhere. Serif removed from panel-styles.ts & options.css.
 - Settings.fontScale (80–150%, default 100) slider in Appearance & panel with live preview; Panel prop fontScale → --grh-fs; all panel font-size values are calc(Npx * var(--grh-fs)). Content script listens to chrome.storage.onChanged → re-renders open panel live.
 - Demo: ?fs=125. Verified via screenshot (20px at 125%). dist + zip rebuilt.
+
+## Fix (2026-06) — TTS pronouncing German words as English
+- Cause: tts-1/tts-1-hd auto-detect language; short single words → English. They ignore `instructions`.
+- Fix: TTS now uses gpt-4o-mini-tts, voice marin, with TTS_INSTRUCTIONS forcing Hochdeutsch reading. ttsModel setting + Settings select removed.
+- Not executable in pod (needs user key); user to verify. dist + zip rebuilt.

@@ -8,11 +8,6 @@ const MODEL_OPTIONS = [
   { value: 'gpt-4.1-mini', label: 'gpt-4.1-mini' },
 ]
 
-const TTS_OPTIONS = [
-  { value: 'tts-1', label: 'Standard (tts-1) — fast, lower cost' },
-  { value: 'tts-1-hd', label: 'HD (tts-1-hd) — clearer audio' },
-] as const
-
 export function Options() {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [saved, setSaved] = useState(false)
@@ -97,22 +92,6 @@ export function Options() {
               onChange={(e) => update({ model: e.target.value })}
             >
               {MODEL_OPTIONS.map((m) => (
-                <option key={m.value} value={m.value}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="opt-field">
-            <span>Pronunciation voice quality</span>
-            <select
-              className="opt-input"
-              value={settings.ttsModel}
-              data-testid="settings-tts-select"
-              onChange={(e) => update({ ttsModel: e.target.value as Settings['ttsModel'] })}
-            >
-              {TTS_OPTIONS.map((m) => (
                 <option key={m.value} value={m.value}>
                   {m.label}
                 </option>

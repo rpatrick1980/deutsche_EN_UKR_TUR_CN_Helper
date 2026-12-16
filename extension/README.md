@@ -25,7 +25,7 @@ Built with **React + TypeScript + Vite** (Manifest V3).
 - **Follow-up chat** under every result; the tutor always answers in German.
 - **Learner level** (A1–B2, default B1) in Settings tunes the German used in notes, examples and chat.
 - **Pronunciation:** 🔊 plays the selected text with OpenAI text-to-speech
-  (`tts-1` or `tts-1-hd`, selectable in Settings).
+  (`gpt-4o-mini-tts`, instructed to always read in standard German).
 - **Result pinning:** pin a result while you look up something else.
 - **Local cache:** results are cached in `chrome.storage.local` for 7 days to
   avoid repeat API calls. Nothing leaves the device except the text you

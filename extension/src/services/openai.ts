@@ -9,7 +9,7 @@ import {
   TargetLanguage,
   TtsResponseMessage,
 } from '../shared/types'
-import { TTS_MAX_CHARS, TTS_VOICE } from '../shared/constants'
+import { TTS_INSTRUCTIONS, TTS_MAX_CHARS, TTS_MODEL, TTS_VOICE } from '../shared/constants'
 import { buildChatMessages, buildLookupMessages } from './prompts'
 import { getSettings } from './storage'
 
@@ -115,9 +115,10 @@ export async function speak(text: string): Promise<TtsResponseMessage> {
   if (!settings.apiKey) return { ok: false, error: 'NO_API_KEY' }
 
   const res = await post(TTS_ENDPOINT, settings.apiKey, {
-    model: settings.ttsModel,
+    model: TTS_MODEL,
     voice: TTS_VOICE,
     input: text.slice(0, TTS_MAX_CHARS),
+    instructions: TTS_INSTRUCTIONS,
     response_format: 'mp3',
   })
   if (isFail(res)) return res
